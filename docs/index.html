@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Read a Supplied Packet Capture — Short Inspection Report</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --surface: #0f172a;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.08), transparent 40%), var(--bg);
+      color: var(--text); line-height: 1.6; padding: 32px 18px 64px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(10, 17, 34, 0.96));
+      border: 1px solid rgba(34, 211, 238, 0.28); border-radius: 16px;
+      padding: 26px 28px; margin-bottom: 22px;
+    }
+    .pill {
+      display: inline-flex; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--cyan); background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3); padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(1.55rem, 3vw, 2.1rem); color: #f8fafc; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.96rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; padding: 9px 15px; border-radius: 10px;
+      font-size: 0.85rem; font-weight: 600; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05); color: #f8fafc;
+    }
+    .btn-primary { background: linear-gradient(135deg, #06b6d4, #6366f1); border-color: transparent; }
+    h2 { font-size: 1.25rem; color: #f8fafc; margin: 26px 0 12px; }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 0.88rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: rgba(34, 211, 238, 0.08); color: var(--cyan); font-size: 0.78rem; text-transform: uppercase; }
+    .shot-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 18px;
+    }
+    .shot-card h3 { font-size: 0.98rem; color: #f8fafc; margin-bottom: 10px; }
+    .shot-card img { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
+    .enc-box {
+      background: rgba(251, 191, 36, 0.09); border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a; border-radius: 12px; padding: 16px 18px; font-size: 0.92rem;
+    }
+    footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--cyan); text-decoration: none; }
+    @media print {
+      body { background: #fff; color: #0f172a; }
+      .hero, .shot-card, table { background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+      .toolbar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="pill">Packet Capture Inspection &bull; HTTP &amp; DNS Filters</div>
+      <h1>Read a Supplied Packet Capture</h1>
+      <p class="subtitle">
+        Short inspection report for <code>synthetic_http_dns.pcap</code> identifying HTTP method/path and queried DNS training hostname, paired with annotated filter screenshots.
+      </p>
+      <div class="toolbar">
+        <a class="btn btn-primary" href="https://github.com/ravirio06/packet-capture-inspection" target="_blank" rel="noopener noreferrer">View PCAP &amp; Parser on GitHub</a>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <h2>1. Identified Visible Fields</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Filter Applied</th>
+          <th>Frame(s)</th>
+          <th>Protocol &amp; Port</th>
+          <th>Visible Field Identified</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>http</code></td>
+          <td>Frame 3</td>
+          <td>HTTP (Cleartext TCP/80)</td>
+          <td>Method: <strong><code>GET</code></strong> &nbsp;|&nbsp; Path: <strong><code>/modules/everyday-security</code></strong></td>
+        </tr>
+        <tr>
+          <td><code>dns</code></td>
+          <td>Frames 1 &amp; 2</td>
+          <td>DNS (Cleartext UDP/53)</td>
+          <td>Requested Training Name: <strong><code>training.lab.example</code></strong> (&rarr; <code>198.51.100.25</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Annotated Filter Screenshots</h2>
+    <div class="shot-card">
+      <h3>Screenshot 1 &mdash; Display Filter: <code>http</code> (Method &amp; Path Highlighted)</h3>
+      <img src="assets/http_filter_annotated.png" alt="Annotated screenshot showing HTTP filter with GET method and /modules/everyday-security path" />
+    </div>
+
+    <div class="shot-card">
+      <h3>Screenshot 2 &mdash; Display Filter: <code>dns</code> (Requested Training Name Highlighted)</h3>
+      <img src="assets/dns_filter_annotated.png" alt="Annotated screenshot showing DNS filter with training.lab.example query name" />
+    </div>
+
+    <h2>3. Why Encrypted Traffic Can Hide These Fields</h2>
+    <div class="enc-box">
+      <strong>Key Security Takeaway:</strong> In this cleartext capture (HTTP on port 80 and DNS on port 53), packet inspection reveals the exact HTTP method (<code>GET</code>), URI path (<code>/modules/everyday-security</code>), and queried training hostname (<code>training.lab.example</code>). However, <strong>encrypted traffic can hide these fields</strong>:
+      <ul style="margin: 8px 0 0 20px;">
+        <li><strong>HTTPS (TLS):</strong> Encrypts the HTTP request method, path, headers, and body so passive packet captures see only TLS ciphertext and connection metadata.</li>
+        <li><strong>DNS over HTTPS (DoH) / DNS over TLS (DoT):</strong> Encrypts DNS queries inside TLS, preventing observers on the network from reading queried domain names in plaintext.</li>
+      </ul>
+    </div>
+
+    <footer>
+      Ravinithishkumar S &bull; Synthetic HTTP/DNS Packet Capture Report &bull;
+      <a href="https://github.com/ravirio06/packet-capture-inspection" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+    </footer>
+  </div>
+</body>
+</html>
