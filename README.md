@@ -1,7 +1,7 @@
 # Read a Supplied Packet Capture — HTTP & DNS Inspection
 
-**Live Report & Annotated Screenshots:** https://ravirio06.github.io/packet-capture-inspection/  
-**Repository:** https://github.com/ravirio06/packet-capture-inspection
+**Live Report & Annotated Screenshots:** https://ravirio06.github.io/Packet-capture-inspection/  
+**Repository:** https://github.com/ravirio06/Packet-capture-inspection
 
 > Inspects a synthetic HTTP/DNS packet capture ([capture/synthetic_http_dns.pcap](capture/synthetic_http_dns.pcap)) built strictly with safe dummy RFC 5737 test IP addresses (`192.0.2.10`, `198.51.100.2`, `198.51.100.25`) and the placeholder `.example` hostname (`training.lab.example`).
 
