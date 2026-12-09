@@ -1,0 +1,12 @@
+﻿=== Packet Capture Inspection: synthetic_http_dns.pcap (4 frames) ===
+
+[Filter: http]
+  No.3 | 192.0.2.10:54210 -> 198.51.100.25:80 | GET /modules/everyday-security HTTP/1.1
+    -> Method: GET | Path: /modules/everyday-security | Host: training.lab.example
+  No.4 | 198.51.100.25:80 -> 192.0.2.10:54210 | HTTP/1.1 200 OK
+
+[Filter: dns]
+  No.1 | 192.0.2.10:53120 -> 198.51.100.2:53 | Standard query query A training.lab.example
+    -> Requested Training Name: training.lab.example
+  No.2 | 198.51.100.2:53 -> 192.0.2.10:53120 | Standard query response A training.lab.example
+    -> Requested Training Name: training.lab.example
